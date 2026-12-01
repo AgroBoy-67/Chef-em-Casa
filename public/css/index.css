@@ -1,0 +1,28 @@
+.hero {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 6% 9% 9% 9%;
+    gap: 10px;
+}
+
+.hero h1 {
+    font-size: 100px;
+    font-family: Titulos;
+}
+
+.hero p {
+    font-size: 30px;
+    margin-left: 15px;
+    color: var(--laranja);
+    font-family: Paragrafos;
+}
+
+.hero img {
+    width: 600px;
+    height: 500px;
+    object-fit: cover;
+    border-radius: 25px;
+    box-shadow: 5px 5px 15px rgba(0, 0, 0, 0.6);
+    border: var(--laranja), 3px solid;
+}

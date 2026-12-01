@@ -1,0 +1,66 @@
+* {
+    margin: 0;
+    padding: 0;
+}
+
+:root {
+    --laranja: #ff4d00;
+    --titulos: rgb(239, 127, 41);
+}
+
+@font-face {
+    font-family: Titulos;
+    src: url(fonts/tropical_avenue/Tropical\ Avenue\ Personal\ Use\ Only.ttf);
+}
+
+@font-face {
+    font-family: Paragrafos;
+    src: url(fonts/caviar_dreams/CaviarDreams_Bold.ttf);
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+a {
+    text-decoration: none;
+}
+
+/*
+    HEADER
+*/
+
+header {
+    padding: 0.5%;
+    background: linear-gradient(to right, var(--laranja), rgb(233, 109, 8),rgb(220, 85, 7));
+    display: grid;
+    grid-template-columns: 1fr 5fr ;
+    box-shadow: 0 15px 20px rgb(0,0,0, 0.15);
+}
+
+header img {
+    width: 150px;
+    padding-left: 5%;
+}
+
+nav {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;  
+    gap: 4%;
+}
+
+nav a {
+    color: white;
+    font-size: 25px;
+    font-family: Paragrafos;
+    transition: 0.5s;
+}
+
+nav a:hover {
+    transform:scale(1.1);
+}
+
+/*
+    FIM DO HEADER
+*/

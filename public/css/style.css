@@ -1,0 +1,222 @@
+* {
+    margin: 0;
+    padding: 0;
+}
+
+.banner{
+    position: relative;
+    width: 100%;
+    height: 60vh;
+    overflow: hidden;
+}
+ 
+.banner img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: 8s linear;
+}
+ 
+.overlay_inicio{
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to right,
+        rgba(0, 0, 0, 0.85),
+        rgba(0, 0, 0, 0.75),
+        rgba(0, 0, 0, 0.65),
+        rgba(0, 0, 0, 0.5),
+        rgba(0, 0, 0, 0.2),
+        rgba(0, 0, 0, 0)
+    );
+    z-index: 1;
+}
+ 
+.banner_info{
+    position: absolute;
+    top: 45%;
+    bottom: auto;
+    left: 3%;
+    transform: translateY(-50%);
+    color: white;
+    z-index: 2;
+    font-family: 'Roboto', sans-serif;
+    font-weight: 700;
+    font-size: 2.5rem;
+}
+ 
+.banner_info hr{
+    width: 100%;
+    margin-bottom: 10px;
+    background-color: #3A8A3A;
+}
+ 
+.banner_info h2{
+    margin-bottom: 10px;
+}
+ 
+.daniel_banner{
+    color: #ff4c05;
+}
+
+.banner{
+    background:url("");
+    background-size:cover;
+    background-position:center;
+    height:80vh;
+ 
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+ 
+    color:white;
+    text-shadow:2px 2px 5px black;
+}
+ 
+.banner h1{
+    font-size:48px;
+}
+ 
+.banner p{
+    font-size:20px;
+}
+
+
+/* Caixa 1 Contato */
+
+.divulga_contato {
+    background: rgb(235, 233, 233);
+    border: 1px solid rgb(230, 230, 230);
+    border-radius: 20px;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    margin-inline: auto;
+    box-shadow: 0px 20px 20px rgba(0, 0, 0, 0.2);
+    transition: transform 0.5s;
+    max-width: 550px;
+    margin-top: 20px;
+    padding: 20px;
+}
+
+.divulga_contato:hover {
+    transform: translateY(-5px);
+    box-shadow: 0px 20px 20px rgba(0, 0, 0, 0.2);
+}
+
+#tit_divulga {
+    text-align: center;
+    color: #ff4c05;
+    padding-bottom: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+
+}
+
+#tex_divulga {
+    text-align: center;
+    color: black;
+    padding: 5px;
+
+}
+
+#tex2_divulga {
+    text-align: center;
+    color: #6d6d6d;
+
+}
+
+
+/* Flar com o Daniel */
+
+.contate_ja {
+    text-align: center;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+} 
+
+.contate_ja h2 {
+    margin-top: 40px;
+    color: #222222;
+    font-size: 1.2rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 25px;
+    font-weight: 600;
+}
+
+#info_contato p {
+    color: #555555;
+    font-size: 1rem;
+    margin: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+#info_contato hr {
+    border: 2px;
+    height: 1px;
+    background-color: #555555;
+    width: 60%; 
+    margin: auto;
+}
+
+/* Mais redes sociais e afins */
+
+.outras_redes {
+    margin: 30px;
+    text-align: center;
+    font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+    color: #555555;
+    font-size: 1rem;
+    font-weight: 500;
+    margin-bottom: 15px;
+    justify-content: center;
+}
+
+.outras_redes a {
+    color: #555555;
+    font-size: 2rem; 
+    transition: transform 0.7s;
+    text-decoration: none;
+}
+
+.outras_redes a:hover {
+    transform: scale(1.15);
+}
+
+.outras_redes i:hover {
+    color: #ff7300;
+}
+
+#icone_contato {
+    margin-top: 20px;
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+}
+
+header {
+    padding: 0.5%;
+    background: linear-gradient(to right, var(--laranja), rgb(233, 109, 8),rgb(220, 85, 7));
+    display: grid;
+    grid-template-columns: 1fr 5fr ;
+    box-shadow: 0 15px 20px rgb(0,0,0, 0.15);
+}
+ 
+header img {
+    width: 150px;
+    padding-left: 5%;
+}
+ 
+nav {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;  
+}
+ 
+nav a {
+    color: white;
+    font-size: 25px;
+    font-family: Paragrafos;
+}
