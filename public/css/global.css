@@ -64,3 +64,18 @@ nav a:hover {
 /*
     FIM DO HEADER
 */
+
+/*
+    FOOTER
+*/
+
+footer {
+    display: flex;
+    justify-self: center;
+    margin: 20px;
+    font-family: Paragrafos;
+}
+
+/*
+    FIM DO FOOTER
+*/
