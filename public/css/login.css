@@ -1,0 +1,92 @@
+.inputs_login{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+}
+ 
+.inputs_login input{
+    width: 100%;
+    height: 40px;
+    border-radius: 10px;
+    padding: 5px;
+    border: none;
+}
+ 
+.voltar_login p{
+    margin-top: 10px;
+}
+ 
+.card_login p{
+    font-family: 'Roboto', sans-serif;
+    text-align: left;
+    font-size: 1rem;
+    color: white;
+    font-weight: 600;
+}
+.card_login p:hover{
+    text-decoration: underline;
+    cursor: pointer;
+}
+ 
+.botao_login{
+    background-color: white;
+    border-radius: 10px;
+    color: black;
+    font-family: 'Roboto', sans-serif;
+    font-weight: 500;
+    font-size: 1.15rem;
+    border: none;
+    width: 100%;
+    height: 4.5vh;
+    margin-top: 20px;
+}
+ 
+.botao_login:hover{
+    transition: 0.2s;
+    transform: translateY(-2px);
+    cursor: pointer;
+    border: 1.5px solid white
+}
+ 
+#titulo_card_login{
+    color: rgb(255, 255, 255);
+    font-family: 'Roboto', sans-serif;
+}
+ 
+.senha-container{
+    position: relative;
+}
+ 
+#olho{
+    position: absolute;
+    right: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    cursor: pointer;
+    font-size: 22px;
+}
+ 
+.area_login{
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin-top: 3%;
+}
+ 
+.area_login img{
+    width: 350px;
+   
+ 
+}
+ 
+.card_login {
+    background: linear-gradient(135deg, #ff4d00, #ff9500);
+    padding: 30px;
+    text-align: center;
+    border-radius: 13px;
+    box-shadow: 0 10px 30px rgba(5, 5, 5, 0.5);
+    border: 2px solid rgb(250, 121, 46);
+    width: 28%;
+}
