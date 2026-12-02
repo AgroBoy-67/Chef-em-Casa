@@ -36,6 +36,7 @@ body {
     box-shadow: 0 4px 15px rgba(0,0,0,0.40);
     transition: 0.3s;
     border: 2px black solid;
+    width: 500px;
 }
 .cardapio:hover {
     transform: translateY(-5px);
