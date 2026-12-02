@@ -1,5 +1,6 @@
 import express from "express";
 import jwt from "jsonwebtoken";
+import bcrypt from "bcrypt";
 import cookieParser from "cookie-parser"
 import helmet from "helmet";
 import rateLimit from "express-rate-limit"
@@ -24,9 +25,135 @@ const upload = multer({
     storage: multer.memoryStorage()
 })
 
-app.use(express.static('public'));
+const pool = mysql.createPool({
+    host: process.env.DB_HOST,
+    user: process.env.DB_USER,
+    port: Number(process.env.DB_PORT),
+    database: process.env.DB_NAME
+});
 
-app.post('/api/admin/adicionarImg/', upload.single('img'), async(req, res)=>{
+
+async function consultar(sql, valores = []) {
+    const [resultado] = await pool.execute(sql, valores);
+    return resultado;
+}
+
+const TEMPO_COOKIE = 60 * 1000
+ 
+const opcoesCookies = {
+    httpOnly: true,
+    sameSite: "lax",
+    secure: process.env.NODE_ENV === "production",
+    maxAge: TEMPO_COOKIE
+}
+ 
+function admin (res, usuario) {
+    const token = jwt.sign(
+    { sub: String(usuario.id), cargo: 'admin' },
+    process.env.JWT_SECRET,
+    { expiresIn: `${TEMPO_COOKIE}m` }
+    )  
+    res.cookie("acess_tokenADM", token, opcoesCookies)
+}
+ 
+if (!process.env.JWT_SECRET || process.env.JWT_SECRET.length < 32) {
+    throw new Error("Ausência do JWT segredo")
+}
+ 
+app.post("/api/sairAdm", (req, res) => {
+    res.clearCookie("")
+    res.json ({message: "Você saiu do painel do administrador"})
+})
+ 
+app.post("/api/admCozinheiro", async (req, res) => {
+    try {
+        const {usuario, senha} = req.body;
+ 
+        if(!usuario || !senha) {
+            return res.status(400).json({erro: "Preencha todos os campos"})
+        }
+
+        const sql = "SELECT * FROM ADM WHERE usuario = ?"
+        const resultado = await consultar(sql, [
+            usuario.trim().toLowerCase()
+        ])
+        if (resultado.length === 0) {
+            return res.status(401).json({
+                erro: "Usuário não compatível"
+            })
+        }
+        const senhaVerify = await bcrypt.compare(
+            senha,
+            resultado[0].senhaHash
+        )
+        if (!senhaVerify) {
+            return res.status(401).json({erro: "Senha incorreta"})
+        }
+        admin(res, resultado[0])
+        return res.json({mensagem: "Você entrou no painel do administrador com sucesso!"})
+    } catch (erro) {
+        console.error(erro)
+        return res.status(500).json({erro: "Erro interno no servidor"})
+    }
+})
+ 
+function requerAdmin(req, res, next) {
+    const token = req.cookies.acess_tokenADM;
+ 
+    if (!token) {
+        return res.status(401).json({ erro: "Faça login." });
+    }
+ 
+    try {
+        const JwtVerificar = jwt.verify(token, process.env.JWT_SECRET);
+        if (JwtVerificar.cargo !== "admin") {
+            return res.status(403).json({ erro: "Acesso negado." });
+        }
+        req.idAdmin = Number(JwtVerificar.sub);
+        next();
+ 
+    } catch {
+        return res.status(401).json({ erro: "Faça login novamente." });
+    }
+}
+
+const paginasAdmin = [
+    '/admin.html'
+];
+
+paginasAdmin.forEach((pagina) => {
+    app.get(pagina, requerAdmin, (req, res) => {
+        res.sendFile(pagina.slice(1), {
+            root: "paginasAdmin"
+        });
+    });
+});
+
+async function buscarADMID(id) {
+    const resultado = await consultar(
+        "SELECT id, usuario FROM ADM WHERE id = ?",
+        [id]
+    )
+    return resultado[0];
+}
+
+app.use(express.static('public'));
+ 
+app.get("/api/ADM", requerAdmin, async (req, res) => {
+    try {
+        const adm = await buscarADMID(req.idAdmin);
+        if (!adm) {
+            return res.status(401).json({ erro: "ADM não encontrado." });
+        }
+        res.json({ adm });
+    } catch (erro) {
+        res.status(500).json({ erro: "Erro interno do servidor." });
+    }
+});
+
+
+/*--------------------adicionar imagem-------------------------- */
+app.post('/api/admin/adicionarImg/', requerAdmin, upload.single('img'), async(req, res)=>{
     try{
         const img = req.file;
         if(!img){
@@ -45,4 +172,8 @@ app.post('/api/admin/adicionarImg/', upload.single('img'), async(req, res)=>{
             erro: 'erro na conexão no mysql'
         })
     }
+})
+
+app.listen(3000,()=> {
+    console.log('servidor rodando')
 })

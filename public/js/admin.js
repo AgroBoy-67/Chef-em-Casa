@@ -1,4 +1,26 @@
 
+async function loadADM() {
+    const resposta = await fetch("/api/ADM");
+    if (!resposta.ok) {
+        location.href = "index.html";
+    }
+}
+loadADM();
+
+const buttonSair = document.getElementById("logoutButtonSairAdmin");
+ uttonSair.addEventListener("click", async () => {
+    await fetch("/api/sairAdm", {
+        method: "POST"
+    });
+    location.href = "index.html"
+})
+b
+
+/*----------------------------------------login---------------------- */
+
+
+
+/*--------------------------------------adicionar imagem-------------------- */
 
 const adicionarImagem = document.getElementById('adicionarImg');
 adicionarImagem.addEventListener('submit', async(e)=>{
