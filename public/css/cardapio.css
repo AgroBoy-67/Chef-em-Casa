@@ -79,7 +79,7 @@ a {
         box-shadow: 0 4px 15px rgba(0,0,0,0.40);
         transition: 0.3s;
         border: 2px black solid;
-        width: 400px;
+        width: 90vw;
     }
 
 }

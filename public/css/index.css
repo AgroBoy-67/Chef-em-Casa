@@ -28,7 +28,7 @@
     border: 3px solid var(--laranja);
 }
 
-.logo-footer {
+#logo-footer {
     display: none;
 }
 
@@ -40,11 +40,11 @@
     }
 
     .hero h1 {
-        font-size: 38px;
+        font-size: 27px;
     }
 
     .hero p {
-        font-size: 25px;
+        font-size: 20px;
         margin-left: 0px;
     }
 

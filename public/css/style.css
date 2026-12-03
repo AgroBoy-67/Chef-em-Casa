@@ -211,7 +211,7 @@
     }
 
     .banner img{
-        width: 100vw;
+        width: 140vw;
         height: 50%;
         object-fit: cover;
         transition: 8s linear;
