@@ -12,9 +12,6 @@ const app = express();
 const TEMPO_SESSAO = 15;
 const PORT = process.env.PORT || 3000;
 
-if (!process.env.JWT_SECRET || process.env.JWT_SECRET.length < 32) {
-    throw new Error("Faltou criar o segredo JWT")
-}
 
 app.use(express.json());
 app.use(cookieParser());
