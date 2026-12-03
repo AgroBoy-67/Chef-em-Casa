@@ -8,16 +8,6 @@
     --titulos: rgb(239, 127, 41);
 }
 
-@font-face {
-    font-family: Titulos;
-    src: url(fonts/tropical_avenue/Tropical\ Avenue\ Personal\ Use\ Only.ttf);
-}
-
-@font-face {
-    font-family: Paragrafos;
-    src: url(fonts/caviar_dreams/CaviarDreams_Bold.ttf);
-}
-
 html {
     scroll-behavior: smooth;
 }
@@ -53,7 +43,7 @@ nav {
 nav a {
     color: white;
     font-size: 25px;
-    font-family: Paragrafos;
+    font-family:sans-serif;
     transition: 0.5s;
 }
 
@@ -87,3 +77,28 @@ footer {
 /*
     FIM DO FOOTER
 */
+
+
+@media (max-width: 768px) {
+    
+    header {
+        display: flex;
+        justify-content: center;
+        padding: 25px;
+    }
+  
+    .div-logo {
+        display: none;
+    }
+
+    nav {
+        display: grid;
+        grid-template-columns: 1fr 1fr 1fr 1fr;
+    }
+
+    nav a {
+        font-weight: bold;
+        font-family: Titulos;
+    }
+
+}
